@@ -1,16 +1,27 @@
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Deployment configuration
-.vercel/
-
-# Dependencies and build output
+# Dependencies
 node_modules/
+
+# Build artifacts
 dist/
 build/
+.turbo/
 
-# Local editor and operating-system files
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Deployment
+.vercel/
+
+# OS / Editor
 .DS_Store
 Thumbs.db
+*.log

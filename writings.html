@@ -83,7 +83,7 @@
         <!-- Hero Top Bar -->
         <div class="writings-hero-topbar">
           <span class="writings-hero-eyebrow">THE &bull; ESSAYS & RESEARCH ARCHIVE</span>
-          <span class="writings-hero-meta">03 PUBLICATIONS &bull; 2024–2026</span>
+          <span class="writings-hero-meta">12 PUBLICATIONS &bull; 2023–2026</span>
         </div>
 
         <!-- Hero Center: Huge Maroon Title (Exact Image 2) -->
@@ -110,13 +110,94 @@
       <!-- ARCHIVE CONTROLS & ARTICLE FEED SECTION -->
       <section class="writings-archive-section" id="writingsArchive" aria-label="Articles Directory">
         
-        <!-- Filter Tabs & Instant Search Bar -->
-        <div class="archive-controls-bar">
-          <div class="filter-tabs-group" role="tablist" aria-label="Filter articles by category">
-            <button class="filter-pill-btn is-active" role="tab" aria-selected="true" data-filter="all">ALL (03)</button>
-            <button class="filter-pill-btn" role="tab" aria-selected="false" data-filter="academic">ACADEMIC STUDIES (01)</button>
-            <button class="filter-pill-btn" role="tab" aria-selected="false" data-filter="commerce">COMMERCE & SYSTEMS (01)</button>
-            <button class="filter-pill-btn" role="tab" aria-selected="false" data-filter="technical">TECHNICAL WRITING (01)</button>
+        <!-- DISTINCTIVE CATEGORY COLUMNS BAR (6 Columns) -->
+        <nav class="writings-columns-bar" role="tablist" aria-label="Writings category columns">
+          
+          <!-- Column 00: All -->
+          <button class="writings-column-tab is-active" role="tab" aria-selected="true" data-filter="all" id="tabColAll">
+            <div class="col-top-meta">
+              <span class="col-num">00</span>
+              <span class="col-count-pill" data-count-for="all">12</span>
+            </div>
+            <div class="col-body">
+              <span class="col-title">All</span>
+              <span class="col-subtitle">COMPLETE ARCHIVE</span>
+            </div>
+            <span class="col-indicator" aria-hidden="true"></span>
+          </button>
+
+          <!-- Column 01: Research Paper -->
+          <button class="writings-column-tab" role="tab" aria-selected="false" data-filter="research-paper" id="tabColResearch">
+            <div class="col-top-meta">
+              <span class="col-num">01</span>
+              <span class="col-count-pill" data-count-for="research-paper">03</span>
+            </div>
+            <div class="col-body">
+              <span class="col-title">Research Paper</span>
+              <span class="col-subtitle">ACADEMIC & THEORETICAL</span>
+            </div>
+            <span class="col-indicator" aria-hidden="true"></span>
+          </button>
+
+          <!-- Column 02: Feature -->
+          <button class="writings-column-tab" role="tab" aria-selected="false" data-filter="feature" id="tabColFeature">
+            <div class="col-top-meta">
+              <span class="col-num">02</span>
+              <span class="col-count-pill" data-count-for="feature">02</span>
+            </div>
+            <div class="col-body">
+              <span class="col-title">Feature</span>
+              <span class="col-subtitle">LONGFORM JOURNALISM</span>
+            </div>
+            <span class="col-indicator" aria-hidden="true"></span>
+          </button>
+
+          <!-- Column 03: Essay -->
+          <button class="writings-column-tab" role="tab" aria-selected="false" data-filter="essay" id="tabColEssay">
+            <div class="col-top-meta">
+              <span class="col-num">03</span>
+              <span class="col-count-pill" data-count-for="essay">01</span>
+            </div>
+            <div class="col-body">
+              <span class="col-title">Essay</span>
+              <span class="col-subtitle">CRITICAL PERSPECTIVES</span>
+            </div>
+            <span class="col-indicator" aria-hidden="true"></span>
+          </button>
+
+          <!-- Column 04: Short Story -->
+          <button class="writings-column-tab" role="tab" aria-selected="false" data-filter="short-story" id="tabColShortStory">
+            <div class="col-top-meta">
+              <span class="col-num">04</span>
+              <span class="col-count-pill" data-count-for="short-story">01</span>
+            </div>
+            <div class="col-body">
+              <span class="col-title">Short Story</span>
+              <span class="col-subtitle">NARRATIVE FICTION</span>
+            </div>
+            <span class="col-indicator" aria-hidden="true"></span>
+          </button>
+
+          <!-- Column 05: Poem -->
+          <button class="writings-column-tab" role="tab" aria-selected="false" data-filter="poem" id="tabColPoem">
+            <div class="col-top-meta">
+              <span class="col-num">05</span>
+              <span class="col-count-pill" data-count-for="poem">05</span>
+            </div>
+            <div class="col-body">
+              <span class="col-title">Poem</span>
+              <span class="col-subtitle">VERSE & LYRICS</span>
+            </div>
+            <span class="col-indicator" aria-hidden="true"></span>
+          </button>
+
+        </nav>
+
+        <!-- SUB-BAR: Active Column Status & Search -->
+        <div class="archive-sub-bar">
+          <div class="archive-status-wrap">
+            <span class="status-indicator-dot"></span>
+            <span class="archive-status-label" id="archiveStatusLabel">ACTIVE COLUMN: <strong id="activeCategoryName">ALL</strong> &bull; <span id="activeCategoryCount">12</span> PUBLICATIONS</span>
           </div>
 
           <div class="archive-search-box">
@@ -125,21 +206,56 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="writingsSearchInput" placeholder="Filter essays by keyword...">
+            <input type="text" id="writingsSearchInput" placeholder="Filter articles by keyword...">
+            <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" style="display: none;">&times;</button>
+          </div>
+        </div>
+
+        <!-- Empty Column Placeholder State (Shown when a category with 0 items is active) -->
+        <div class="empty-column-state" id="emptyColumnState" style="display: none;">
+          <div class="empty-column-inner">
+            <div class="empty-column-badge">
+              <span class="empty-pulse-dot"></span>
+              <span>SECTION READY FOR CONTENT</span>
+            </div>
+            <h3 class="empty-column-heading">
+              No entries in <span class="empty-category-target" id="emptyCategoryTarget">Feature</span> yet
+            </h3>
+            <p class="empty-column-desc">
+              This publication column is created and ready to receive writings. When content is supplied, it will be published with full reader view and PDF documents.
+            </p>
+            <div class="empty-column-actions">
+              <button class="empty-nav-action-btn" id="emptyViewResearchBtn">
+                <span>VIEW RESEARCH PAPERS (03)</span>
+                <span>&rarr;</span>
+              </button>
+              <button class="empty-nav-action-btn btn-secondary" id="emptyViewAllBtn">
+                <span>VIEW ALL (03)</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty Search Results State -->
+        <div class="empty-search-state" id="emptySearchState" style="display: none;">
+          <div class="empty-search-inner">
+            <p class="empty-search-text">No articles matched your query "<span id="searchQueryEcho"></span>"</p>
+            <button class="empty-search-reset-btn" id="resetSearchBtn">RESET SEARCH & FILTER</button>
           </div>
         </div>
 
         <!-- Articles Directory Table -->
         <div class="articles-table" id="articlesTable">
           
-          <!-- Article 01: Yusuf al-Qaradawi Literary Study (Academic Research in Arabic) -->
-          <article class="article-row-item" data-category="academic" data-article-id="qaradawi-literary-study" data-pdf="assets/writings/yusuf-al-qaradawi-literary-study.pdf" tabindex="0" role="button" aria-label="Read: تمثيل أدبي لأعمال يوسف القرضاوي">
+          <!-- Article 01: Yusuf al-Qaradawi Literary Study (Research Paper) -->
+          <article class="article-row-item" data-category="research-paper" data-article-id="qaradawi-literary-study" data-pdf="assets/writings/yusuf-al-qaradawi-literary-study.pdf" tabindex="0" role="button" aria-label="Read: تمثيل أدبي لأعمال يوسف القرضاوي">
             <div class="article-index-col">
               <span class="article-num">01</span>
             </div>
             <div class="article-meta-col">
               <span class="article-date">2024</span>
-              <span class="article-tag">ACADEMIC STUDIES</span>
+              <span class="article-tag">RESEARCH PAPER</span>
               <span class="article-read-time">ARABIC &bull; 48 PAGES</span>
               <span class="article-format-tag">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -164,14 +280,14 @@
             </div>
           </article>
 
-          <!-- Article 02: Islamic Stock Market Analysis -->
-          <article class="article-row-item" data-category="commerce" data-article-id="islamic-stock-market-analysis" data-pdf="assets/writings/islamic-stock-market-analysis.pdf" tabindex="0" role="button" aria-label="Read: Analysing Stock Market in Islamic Shari'a">
+          <!-- Article 02: Islamic Stock Market Analysis (Research Paper) -->
+          <article class="article-row-item" data-category="research-paper" data-article-id="islamic-stock-market-analysis" data-pdf="assets/writings/islamic-stock-market-analysis.pdf" tabindex="0" role="button" aria-label="Read: Analysing Stock Market in Islamic Shari'a">
             <div class="article-index-col">
               <span class="article-num">02</span>
             </div>
             <div class="article-meta-col">
               <span class="article-date">15 OCT 2026</span>
-              <span class="article-tag">COMMERCE & SYSTEMS</span>
+              <span class="article-tag">RESEARCH PAPER</span>
               <span class="article-read-time">ENGLISH &bull; 8 PAGES</span>
               <span class="article-format-tag">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -192,14 +308,14 @@
             </div>
           </article>
 
-          <!-- Article 03: Machine Learning in Islamic Finance -->
-          <article class="article-row-item" data-category="technical" data-article-id="machine-learning-islamic-finance" data-pdf="assets/writings/machine-learning-islamic-finance.pdf" tabindex="0" role="button" aria-label="Read: Leveraging Machine Learning in Islamic Finance">
+          <!-- Article 03: Machine Learning in Islamic Finance (Research Paper) -->
+          <article class="article-row-item" data-category="research-paper" data-article-id="machine-learning-islamic-finance" data-pdf="assets/writings/machine-learning-islamic-finance.pdf" tabindex="0" role="button" aria-label="Read: Leveraging Machine Learning in Islamic Finance">
             <div class="article-index-col">
               <span class="article-num">03</span>
             </div>
             <div class="article-meta-col">
               <span class="article-date">15 OCT 2026</span>
-              <span class="article-tag">TECHNICAL WRITING</span>
+              <span class="article-tag">RESEARCH PAPER</span>
               <span class="article-read-time">ENGLISH &bull; 18 PAGES</span>
               <span class="article-format-tag">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -214,6 +330,258 @@
               </h2>
               <p class="article-excerpt">
                 Investigating the integration of Machine Learning and Artificial Intelligence into Islamic banking, risk management, and algorithmic trading, examining practical case studies including Bank Islam Malaysia and Wahed Invest while maintaining Shari'a compliance.
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 04: Usual Dawn (Feature) -->
+          <article class="article-row-item" data-category="feature" data-article-id="usual-dawn" tabindex="0" role="button" aria-label="Read: Usual Dawn">
+            <div class="article-index-col">
+              <span class="article-num">04</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">OCTOBER 2024</span>
+              <span class="article-tag">FEATURE</span>
+              <span class="article-read-time">ENGLISH &bull; 2 MIN READ</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                EDITORIAL ESSAY
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title">Usual Dawn</h2>
+              <p class="article-excerpt">
+                I opened my red eyes to take out blanket over my thighs and tightened my dhoti and get up to wear my hanging clothes and sat for a cat nap. Then I stretched my paralyzed hands for a brush in poor condition and moved with last gang...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 05: Imaginary Campus (Feature) -->
+          <article class="article-row-item" data-category="feature" data-article-id="imaginary-campus" tabindex="0" role="button" aria-label="Read: Imaginary Campus">
+            <div class="article-index-col">
+              <span class="article-num">05</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">OCTOBER 2024</span>
+              <span class="article-tag">FEATURE</span>
+              <span class="article-read-time">ENGLISH &bull; 3 MIN READ</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                CAMPUS MEMOIR
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title">Imaginary Campus</h2>
+              <p class="article-excerpt">
+                After a quiet-long COVID wave, I was appointed to painted campus. I wandered through coloured rectangular rocks, over a slim slipper to leave my luggage and took a sight through lack of paint on walls of campus. But I can't believe my hazy eyes...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 06: Rest is History, 2023 (Poem) -->
+          <article class="article-row-item" data-category="poem" data-article-id="rest-is-history-2023" tabindex="0" role="button" aria-label="Read: Rest is History, 2023">
+            <div class="article-index-col">
+              <span class="article-num">06</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">2023</span>
+              <span class="article-tag">POEM</span>
+              <span class="article-read-time">ENGLISH &bull; POETRY</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                FREE VERSE
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title poem-title-bold">Rest is History, 2023</h2>
+              <p class="article-excerpt">
+                My 18th age torn the late year / To achieve rights of seasons / By freezing seasonal Hitler / And Mussolini / With a temporary barrier...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 07: Temporary Route (Poem) -->
+          <article class="article-row-item" data-category="poem" data-article-id="temporary-route" tabindex="0" role="button" aria-label="Read: Temporary Route">
+            <div class="article-index-col">
+              <span class="article-num">07</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">2023</span>
+              <span class="article-tag">POEM</span>
+              <span class="article-read-time">ENGLISH &bull; POETRY</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                VERSE
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title poem-title-bold">Temporary Route</h2>
+              <p class="article-excerpt">
+                Usual partition of souls / With few odd hours / Agreement / Doesn't bother me / About partitioned spirits...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 08: Monsoon (Poem) -->
+          <article class="article-row-item" data-category="poem" data-article-id="monsoon" tabindex="0" role="button" aria-label="Read: Monsoon">
+            <div class="article-index-col">
+              <span class="article-num">08</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">2023</span>
+              <span class="article-tag">POEM</span>
+              <span class="article-read-time">ENGLISH &bull; POETRY</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                FREE VERSE
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title poem-title-bold">Monsoon</h2>
+              <p class="article-excerpt">
+                Bulks of clouds / Dictatoring king of planets. / To stop for a new charity / And suppressing. / But weaken Sun can't...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 09: Labour On Duty (Poem) -->
+          <article class="article-row-item" data-category="poem" data-article-id="labour-on-duty" tabindex="0" role="button" aria-label="Read: Labour On Duty">
+            <div class="article-index-col">
+              <span class="article-num">09</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">2023</span>
+              <span class="article-tag">POEM</span>
+              <span class="article-read-time">ENGLISH &bull; POETRY</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                SOCIAL VERSE
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title poem-title-bold">Labour On Duty</h2>
+              <p class="article-excerpt">
+                Innocent Nights are over to / Slavery of skimpy wages. / Bathed organs were failed / Under hot tired sweats...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 10: Pendulum (Poem) -->
+          <article class="article-row-item" data-category="poem" data-article-id="pendulum" tabindex="0" role="button" aria-label="Read: Pendulum">
+            <div class="article-index-col">
+              <span class="article-num">10</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">2023</span>
+              <span class="article-tag">POEM</span>
+              <span class="article-read-time">ENGLISH &bull; POETRY</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                PHILOSOPHICAL VERSE
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title poem-title-bold">Pendulum</h2>
+              <p class="article-excerpt">
+                Just take a look to reality / Still it is faking up! / But your expectations / Still veiled your sight / To step up...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 11: Culinary Legacy: Evolution of Indian and Arabian Cuisines (Essay) -->
+          <article class="article-row-item" data-category="essay" data-article-id="culinary-legacy-indian-arabian-cuisines" tabindex="0" role="button" aria-label="Read: Culinary Legacy: Evolution of Indian and Arabian Cuisines">
+            <div class="article-index-col">
+              <span class="article-num">11</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">OCTOBER 2024</span>
+              <span class="article-tag">ESSAY</span>
+              <span class="article-read-time">ENGLISH &bull; 4 MIN READ</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                CRITICAL ESSAY
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title essay-title-bold">Culinary Legacy: Evolution of Indian and Arabian Cuisines</h2>
+              <p class="article-excerpt">
+                The immigrants' foods were brought by Muslims. Refined and courtly etiquette of both group and individual dining—basically sharing food in fellows. Then they revolutionised simple Indian food...
+              </p>
+            </div>
+            <div class="article-action-col">
+              <span class="read-article-btn">
+                <span>READ.</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 12: Grass over the tomp (Short Story) -->
+          <article class="article-row-item" data-category="short-story" data-article-id="grass-over-the-tomp" tabindex="0" role="button" aria-label="Read: Grass over the tomp">
+            <div class="article-index-col">
+              <span class="article-num">12</span>
+            </div>
+            <div class="article-meta-col">
+              <span class="article-date">OCTOBER 2024</span>
+              <span class="article-tag">SHORT STORY</span>
+              <span class="article-read-time">ENGLISH &bull; 3 MIN READ</span>
+              <span class="article-format-tag">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                SHORT FICTION
+              </span>
+            </div>
+            <div class="article-content-col" lang="en">
+              <h2 class="article-title short-story-title-bold">Grass over the tomp</h2>
+              <p class="article-excerpt">
+                He lurched through a narrow opening into a spaceship in his worst situation. Emitted fire, defeated the gravity and penetrated through air to vacuum space with stars and planets...
               </p>
             </div>
             <div class="article-action-col">

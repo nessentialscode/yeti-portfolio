@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id             String   @id
+  num            String
+  name           String
+  title          String
+  category       String
+  liveUrl        String
+  displayUrl     String
+  githubUrl      String
+  mobileImg      String
+  desktopImg     String
+  desktopFullImg String?
+  tags           String   // JSON stringified array of tags
+  colorBox       String?
+  description    String
+  problem        String?
+  solution       String?
+  architecture   String?  // JSON stringified array of architecture points
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Article {
+  id          String   @id
+  index       String
+  date        String
+  category    String
+  categoryKey String
+  readTime    String
+  language    String
+  pageCount   Int?
+  pdf         String?
+  title       String
+  titleHtml   String?
+  titleEn     String?
+  excerpt     String
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model DinoScore {
+  id         String   @id @default(uuid())
+  playerName String   @default("Anonymous")
+  score      Int
+  createdAt  DateTime @default(now())
+}

@@ -67,7 +67,7 @@ const PROJECTS_DATA = [
     liveUrl: 'https://www.dentocareofficial.com',
     displayUrl: 'https://www.dentocareofficial.com',
     githubUrl: 'https://github.com/nessentialscode/dento-care.git',
-    mobileImg: 'assets/projects/fullpage/dentocare_mobile_full.png',
+    mobileImg: 'assets/projects/dentocare_mobile.jpg',
     desktopImg: 'assets/projects/dentocare_desktop.png',
     desktopFullImg: 'assets/projects/fullpage/dentocare_desktop_full.png',
     tags: ['HEALTHCARE', 'DENTAL CLINIC', 'UI/UX DESIGN', 'NEXT.JS'],
@@ -83,7 +83,7 @@ const PROJECTS_DATA = [
     liveUrl: 'https://www.smiledentos.com',
     displayUrl: 'https://www.smiledentos.com',
     githubUrl: 'https://github.com/nessentialscode/Smile_Dentos.git',
-    mobileImg: 'assets/projects/fullpage/smiledentos_mobile_full.png',
+    mobileImg: 'assets/projects/smiledentos_mobile.jpg',
     desktopImg: 'assets/projects/smiledentos_desktop.png',
     desktopFullImg: 'assets/projects/fullpage/smiledentos_desktop_full.png',
     tags: ['DENTAL CARE', 'RESPONSIVE WEB', 'APPOINTMENTS', 'LOCAL BUSINESS'],
@@ -99,7 +99,7 @@ const PROJECTS_DATA = [
     liveUrl: 'https://al-shahama-eye-hospital.vercel.app/',
     displayUrl: 'https://al-shahama-eye-hospital.vercel.app/',
     githubUrl: 'https://github.com/nessentialscode/al-shahama-eye-hospital.git',
-    mobileImg: 'assets/projects/fullpage/alshahama_mobile_full.png',
+    mobileImg: 'assets/projects/alshahama_mobile.jpg',
     desktopImg: 'assets/projects/alshahama_desktop.jpg',
     desktopFullImg: 'assets/projects/fullpage/alshahama_desktop_full.png',
     tags: ['MEDICAL', 'EYE HOSPITAL', 'CLINICAL SERVICES', 'VERCEL'],
@@ -115,7 +115,7 @@ const PROJECTS_DATA = [
     liveUrl: 'https://naturals-salon-theta.vercel.app/',
     displayUrl: 'https://naturals-salon-theta.vercel.app/',
     githubUrl: 'https://github.com/nessentialscode/naturals-salon.git',
-    mobileImg: 'assets/projects/fullpage/naturals_mobile_full.png',
+    mobileImg: 'assets/projects/naturals_mobile.jpg',
     desktopImg: 'assets/projects/naturals_desktop.png',
     desktopFullImg: 'assets/projects/fullpage/naturals_desktop_full.png',
     tags: ['BEAUTY & SALON', 'SKINCARE', 'EDITORIAL DESIGN', 'CONSULTATION'],
@@ -235,6 +235,24 @@ function initWorksSwitcher() {
       }
     });
   });
+
+  // Mobile Prev / Next Buttons
+  const prevBtn = document.getElementById('projectPrevBtn');
+  const nextBtn = document.getElementById('projectNextBtn');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const activeIdx = Array.from(columnButtons).findIndex(btn => btn.classList.contains('is-active'));
+      const newIdx = (activeIdx - 1 + columnButtons.length) % columnButtons.length;
+      setProject(newIdx);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const activeIdx = Array.from(columnButtons).findIndex(btn => btn.classList.contains('is-active'));
+      const newIdx = (activeIdx + 1) % columnButtons.length;
+      setProject(newIdx);
+    });
+  }
 
   // Top header scroll arrow interaction
   const scrollArrow = document.querySelector('.scroll-arrow');
